@@ -121,7 +121,7 @@ These colors form Manim's default color space.
 
 from __future__ import annotations
 
-from .core import fluxionColor
+from .core import ManimColor
 
 WHITE = ManimColor("#FFFFFF")
 GRAY_A = ManimColor("#DDDDDD")

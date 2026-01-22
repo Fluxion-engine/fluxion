@@ -169,7 +169,7 @@ class ManimColor:
             self._internal_value = np.array((0, 0, 0, alpha), dtype=ManimColorDType)
         elif isinstance(value, ManimColor):
             # logger.info(
-            #     "fluxionColor was passed another ManimColor. This is probably not what "
+            #     "ManimColor was passed another ManimColor. This is probably not what "
             #     "you want. Created a copy of the passed ManimColor instead."
             # )
             self._internal_value = value._internal_value
@@ -195,7 +195,7 @@ class ManimColor:
                     self._internal_value = ManimColor._internal_from_rgba(value)
                 else:
                     raise ValueError(
-                        f"fluxionColor only accepts lists/tuples/arrays of length 3 or 4, not {length}"
+                        f"ManimColor only accepts lists/tuples/arrays of length 3 or 4, not {length}"
                     )
             else:
                 if length == 3:
@@ -206,7 +206,7 @@ class ManimColor:
                     self._internal_value = ManimColor._internal_from_int_rgba(value)
                 else:
                     raise ValueError(
-                        f"fluxionColor only accepts lists/tuples/arrays of length 3 or 4, not {length}"
+                        f"ManimColor only accepts lists/tuples/arrays of length 3 or 4, not {length}"
                     )
         elif hasattr(value, "get_hex") and callable(value.get_hex):
             result = re_hex.search(value.get_hex())
@@ -218,7 +218,7 @@ class ManimColor:
         else:
             # logger.error(f"Invalid color value: {value}")
             raise TypeError(
-                "fluxionColor only accepts int, str, list[int, int, int], "
+                "ManimColor only accepts int, str, list[int, int, int], "
                 "list[int, int, int, int], list[float, float, float], "
                 f"list[float, float, float, float], not {type(value)}"
             )
@@ -1219,7 +1219,7 @@ to a :class:`ManimColor` in Manim.
 """
 
 
-ManimColorT = TypeVar("fluxionColorT", bound=ManimColor)
+ManimColorT = TypeVar("ManimColorT", bound=ManimColor)
 
 
 def color_to_rgb(color: ParsableManimColor) -> FloatRGB:
@@ -1637,8 +1637,8 @@ def get_shaded_rgb(
 
 
 __all__ = [
-    "fluxionColor",
-    "fluxionColorDType",
+    "ManimColor",
+    "ManimColorDType",
     "ParsableManimColor",
     "color_to_rgb",
     "color_to_rgba",

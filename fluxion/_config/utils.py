@@ -28,7 +28,7 @@ import numpy as np
 
 from fluxion import constants
 from fluxion.constants import RendererType
-from fluxion.utils.color import fluxionColor
+from fluxion.utils.color import ManimColor
 from fluxion.utils.tex import TexTemplate
 
 if TYPE_CHECKING:
@@ -37,7 +37,7 @@ if TYPE_CHECKING:
 
     from fluxion.typing import StrPath, Vector3D
 
-__all__ = ["config_file_paths", "make_config_parser", "fluxionConfig", "fluxionFrame"]
+__all__ = ["config_file_paths", "make_config_parser", "ManimConfig", "ManimFrame"]
 
 logger = logging.getLogger("fluxion")
 
@@ -393,10 +393,10 @@ class ManimConfig(MutableMapping):
 
     # don't allow to delete anything
     def __delitem__(self, key: str) -> NoReturn:
-        raise AttributeError("'fluxionConfig' object does not support item deletion")
+        raise AttributeError("'ManimConfig' object does not support item deletion")
 
     def __delattr__(self, key: str) -> NoReturn:
-        raise AttributeError("'fluxionConfig' object does not support item deletion")
+        raise AttributeError("'ManimConfig' object does not support item deletion")
 
     # copy functions
     def copy(self) -> Self:
@@ -1855,7 +1855,7 @@ class ManimFrame(Mapping):
 
     def __init__(self, c: ManimConfig) -> None:
         if not isinstance(c, ManimConfig):
-            raise TypeError("argument must be instance of 'fluxionConfig'")
+            raise TypeError("argument must be instance of 'ManimConfig'")
         # need to use __dict__ directly because setting attributes is not
         # allowed (see __setattr__)
         self.__dict__["_c"] = c
@@ -1877,13 +1877,13 @@ class ManimFrame(Mapping):
 
     # make this truly immutable
     def __setattr__(self, attr: Any, val: Any) -> NoReturn:
-        raise TypeError("'fluxionFrame' object does not support item assignment")
+        raise TypeError("'ManimFrame' object does not support item assignment")
 
     def __setitem__(self, key: Any, val: Any) -> NoReturn:
-        raise TypeError("'fluxionFrame' object does not support item assignment")
+        raise TypeError("'ManimFrame' object does not support item assignment")
 
     def __delitem__(self, key: Any) -> NoReturn:
-        raise TypeError("'fluxionFrame' object does not support item deletion")
+        raise TypeError("'ManimFrame' object does not support item deletion")
 
 
 for opt in list(ManimFrame._OPTS) + list(ManimFrame._CONSTANTS):

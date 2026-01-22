@@ -28,9 +28,9 @@ import numpy as np
 import numpy.typing as npt
 
 __all__ = [
-    "fluxionFloat",
-    "fluxionInt",
-    "fluxionColorDType",
+    "ManimFloat",
+    "ManimInt",
+    "ManimColorDType",
     "FloatRGB",
     "FloatRGBLike",
     "FloatRGB_Array",
@@ -49,7 +49,7 @@ __all__ = [
     "FloatHSLLike",
     "FloatHSVA",
     "FloatHSVALike",
-    "fluxionColorInternal",
+    "ManimColorInternal",
     "PointDType",
     "Point2D",
     "Point2DLike",

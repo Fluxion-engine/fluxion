@@ -128,8 +128,8 @@ def render(**kwargs: Any) -> ClickArgs | dict[str, Any]:
                 sys.exit(1)
 
     if config.notify_outdated_version:
-        manim_info_url = "https://pypi.org/pypi/manim/json"
-        warn_prompt = "Cannot check if latest release of manim is installed"
+        manim_info_url = "https://pypi.org/pypi/fluxion-engine/json"
+        warn_prompt = "Cannot check if latest release of fluxion-engine is installed"
 
         try:
             with urllib.request.urlopen(
@@ -152,10 +152,10 @@ def render(**kwargs: Any) -> ClickArgs | dict[str, Any]:
             stable = json_data["info"]["version"]
             if stable != __version__:
                 console.print(
-                    f"You are using manim version [red]v{__version__}[/red], but version [green]v{stable}[/green] is available.",
+                    f"You are using fluxion version [red]v{__version__}[/red], but version [green]v{stable}[/green] is available.",
                 )
                 console.print(
-                    "You should consider upgrading via [yellow]pip install -U manim[/yellow]",
+                    "You should consider upgrading via [yellow]pip install -U fluxion-engine[/yellow]",
                 )
 
     return kwargs

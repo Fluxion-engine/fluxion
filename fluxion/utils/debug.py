@@ -9,7 +9,7 @@ from typing import Any
 
 from fluxion.mobject.mobject import Mobject
 from fluxion.mobject.text.numbers import Integer
-from fluxion.utils.color import fluxionColor
+from fluxion.utils.color import ManimColor
 
 from ..mobject.types.vectorized_mobject import VGroup
 from .color import BLACK

@@ -6,7 +6,7 @@ import numpy as np
 import numpy.linalg as linalg
 
 from fluxion._config import config
-from fluxion.typing import fluxionFloat
+from fluxion.typing import ManimFloat
 
 if TYPE_CHECKING:
     from typing import TypeAlias

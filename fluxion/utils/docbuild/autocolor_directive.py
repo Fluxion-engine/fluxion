@@ -8,12 +8,12 @@ from typing import TYPE_CHECKING
 from docutils import nodes
 from docutils.parsers.rst import Directive
 
-from fluxion import fluxionColor
+from fluxion import ManimColor
 
 if TYPE_CHECKING:
     from sphinx.application import Sphinx
 
-__all__ = ["fluxionColorModuleDocumenter"]
+__all__ = ["ManimColorModuleDocumenter"]
 
 
 def setup(app: Sphinx) -> None:

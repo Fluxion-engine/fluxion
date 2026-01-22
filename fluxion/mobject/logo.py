@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-__all__ = ["fluxionBanner"]
+__all__ = ["ManimBanner"]
 
 from typing import Any
 

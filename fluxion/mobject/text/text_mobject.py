@@ -63,9 +63,9 @@ from itertools import chain
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-import fluxionpango
+import manimpango
 import numpy as np
-from fluxionpango import MarkupUtils, PangoUtils, TextSetting
+from manimpango import MarkupUtils, PangoUtils, TextSetting
 
 from fluxion import config, logger
 from fluxion.constants import *
@@ -73,7 +73,7 @@ from fluxion.mobject.geometry.arc import Dot
 from fluxion.mobject.svg.svg_mobject import SVGMobject
 from fluxion.mobject.types.vectorized_mobject import VGroup, VMobject
 from fluxion.typing import Point3D
-from fluxion.utils.color import fluxionColor, ParsableManimColor, color_gradient
+from fluxion.utils.color import ManimColor, ParsableManimColor, color_gradient
 
 if TYPE_CHECKING:
     from typing import Self
@@ -312,7 +312,7 @@ class Text(SVGMobject):
         across operating systems.
     warn_missing_font
         If True (default), Manim will issue a warning if the font does not exist in the
-        (case-sensitive) list of fonts returned from `fluxionpango.list_fonts()`.
+        (case-sensitive) list of fonts returned from `manimpango.list_fonts()`.
 
     Returns
     -------
@@ -416,7 +416,7 @@ class Text(SVGMobject):
     @staticmethod
     @functools.cache
     def font_list() -> list[str]:
-        value: list[str] = fluxionpango.list_fonts()
+        value: list[str] = manimpango.list_fonts()
         return value
 
     def __init__(
@@ -813,7 +813,7 @@ class Text(SVGMobject):
             width = config["pixel_width"]
             height = config["pixel_height"]
 
-            svg_file = fluxionpango.text2svg(
+            svg_file = manimpango.text2svg(
                 settings,
                 size,
                 line_spacing,
@@ -968,7 +968,7 @@ class MarkupText(SVGMobject):
         Global gradient setting. Local overrides are possible.
     warn_missing_font
         If True (default), Manim will issue a warning if the font does not exist in the
-        (case-sensitive) list of fonts returned from `fluxionpango.list_fonts()`.
+        (case-sensitive) list of fonts returned from `manimpango.list_fonts()`.
 
     Returns
     -------
@@ -1137,7 +1137,7 @@ class MarkupText(SVGMobject):
     @staticmethod
     @functools.cache
     def font_list() -> list[str]:
-        value: list[str] = fluxionpango.list_fonts()
+        value: list[str] = manimpango.list_fonts()
         return value
 
     def __init__(
@@ -1518,7 +1518,7 @@ def register_font(font_file: str | Path) -> Iterator[None]:
 
     .. important ::
 
-        This method is available for macOS for ``fluxionpango>=v0.2.3``. Using this
+        This method is available for macOS for ``manimpango>=v0.2.3``. Using this
         method with previous releases will raise an :class:`AttributeError` on macOS.
     """
     input_folder = Path(config.input_file).parent.resolve()
@@ -1539,7 +1539,7 @@ def register_font(font_file: str | Path) -> Iterator[None]:
         raise FileNotFoundError(error)
 
     try:
-        assert fluxionpango.register_font(str(file_path))
+        assert manimpango.register_font(str(file_path))
         yield
     finally:
-        fluxionpango.unregister_font(str(file_path))
+        manimpango.unregister_font(str(file_path))

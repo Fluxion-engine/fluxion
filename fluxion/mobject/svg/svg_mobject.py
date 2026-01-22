@@ -11,7 +11,7 @@ import numpy as np
 import svgelements as se
 
 from fluxion import config, logger
-from fluxion.utils.color import fluxionColor, ParsableManimColor
+from fluxion.utils.color import ManimColor, ParsableManimColor
 
 from ...constants import RIGHT
 from ...utils.bezier import get_quadratic_approximation_of_cubic

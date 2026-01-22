@@ -3,7 +3,7 @@ r"""Animate the display or removal of a mobject from a scene.
 .. manim:: CreationModule
     :hide_source:
 
-    from fluxion import fluxionBanner
+    from fluxion import ManimBanner
     class CreationModule(Scene):
         def construct(self):
             s1 = Square()
@@ -88,7 +88,7 @@ if TYPE_CHECKING:
 from fluxion.constants import RIGHT, TAU
 from fluxion.mobject.opengl.opengl_surface import OpenGLSurface
 from fluxion.mobject.opengl.opengl_vectorized_mobject import OpenGLVMobject
-from fluxion.utils.color import fluxionColor
+from fluxion.utils.color import ManimColor
 
 from .. import config
 from ..animation.animation import Animation

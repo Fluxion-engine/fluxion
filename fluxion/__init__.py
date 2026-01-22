@@ -82,6 +82,8 @@ from .mobject.types.vectorized_mobject import *
 from .mobject.value_tracker import *
 from .mobject.vector_field import *
 from .renderer.cairo_renderer import *
+
+
 from .scene.moving_camera_scene import *
 from .scene.scene import *
 from .scene.scene_file_writer import *
@@ -108,7 +110,7 @@ from .utils.tex_templates import *
 try:
     from IPython import get_ipython
 
-    from .utils.ipython_magic import fluxionMagic
+    from .utils.ipython_magic import ManimMagic
 except ImportError:
     pass
 else:
@@ -117,3 +119,5 @@ else:
         ipy.register_magics(ManimMagic)
 
 from .plugins import *
+
+from .voice import VoiceOverScene

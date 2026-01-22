@@ -9,7 +9,7 @@ from typing import Any
 
 from .cli_colors import parse_cli_ctx
 from .logger_utils import make_logger
-from .utils import fluxionConfig, ManimFrame, make_config_parser
+from .utils import ManimConfig, ManimFrame, make_config_parser
 
 __all__ = [
     "logger",

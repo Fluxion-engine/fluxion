@@ -644,7 +644,7 @@ class SceneFileWriter:
         partial_movies_stream = partial_movies_input.streams.video[0]
         output_container = av.open(str(output_file), mode="w")
         output_container.metadata["comment"] = (
-            f"Rendered with Manim Community v{__version__}"
+            f"Rendered with Fluxion Engine v{__version__}"
         )
         if create_gif:
             """The following solution was largely inspired from this comment
@@ -779,7 +779,7 @@ class SceneFileWriter:
             )
             av_options = {
                 "shortest": "1",
-                "metadata": f"comment=Rendered with Manim Community v{__version__}",
+                "metadata": f"comment=Rendered with Fluxion Engine v{__version__}",
             }
 
             with (

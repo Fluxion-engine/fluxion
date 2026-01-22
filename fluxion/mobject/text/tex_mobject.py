@@ -158,17 +158,17 @@ class SingleStringMathTex(SVGMobject):
             tex = "\\quad"
 
         # To keep files from starting with a line break
-        if tex.startswith("\\\"):
-            tex = tex.replace("\\\", "\\quad\\\")
+        if tex.startswith(r"\\"):
+            tex = tex.replace(r"\\", r"\quad\\")
 
         # Handle imbalanced \left and \right
         num_lefts, num_rights = (
-            len([s for s in tex.split(substr)[1:] if s and s[0] in "(){}[]|.\"])
+            len([s for s in tex.split(substr)[1:] if s and s[0] in "(){}[]|.\\"])
             for substr in ("\\left", "\\right")
         )
         if num_lefts != num_rights:
-            tex = tex.replace("\\left", "\\big")
-            tex = tex.replace("\\right", "\\big")
+            tex = tex.replace(r"\left", r"\big")
+            tex = tex.replace(r"\right", r"\big")
 
         tex = self._remove_stray_braces(tex)
 
@@ -190,8 +190,8 @@ class SingleStringMathTex(SVGMobject):
         multiple arguments as in, e.g., ``MathTex(r"e^{i", r"\tau} = 1")``.
         """
         # "\{" does not count (it's a brace literal), but "\\{" counts (it's a new line and then brace)
-        num_lefts = tex.count("{") - tex.count("\\{") + tex.count("\\\\{")
-        num_rights = tex.count("}") - tex.count("\\}") + tex.count("\\\\}")
+        num_lefts = tex.count("{") - tex.count(r"\{") + tex.count(r"\\{")
+        num_rights = tex.count("}") - tex.count(r"\}") + tex.count(r"\\}")
         while num_rights > num_lefts:
             tex = "{" + tex
             num_lefts += 1
@@ -504,7 +504,7 @@ class BulletedList(Tex):
         self.buff = buff
         self.dot_scale_factor = dot_scale_factor
         self.tex_environment = tex_environment
-        line_separated_items = [s + "\\\" for s in items]
+        line_separated_items = [s + "\\\\" for s in items]
         super().__init__(
             *line_separated_items,
             tex_environment=tex_environment,

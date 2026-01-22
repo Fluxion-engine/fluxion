@@ -12,7 +12,7 @@ from _pytest.fixtures import FixtureRequest
 
 from fluxion import Scene
 from fluxion._config import tempconfig
-from fluxion._config.utils import fluxionConfig
+from fluxion._config.utils import ManimConfig
 from fluxion.camera.three_d_camera import ThreeDCamera
 from fluxion.renderer.cairo_renderer import CairoRenderer
 from fluxion.renderer.opengl_renderer import OpenGLRenderer

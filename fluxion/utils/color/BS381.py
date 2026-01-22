@@ -27,7 +27,7 @@ in the standard:
 
 from __future__ import annotations
 
-from .core import fluxionColor
+from .core import ManimColor
 
 BS381_101 = ManimColor("#94BFAC")
 SKY_BLUE = ManimColor("#94BFAC")

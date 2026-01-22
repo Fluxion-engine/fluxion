@@ -249,7 +249,7 @@ class Matrix(VMobject, metaclass=ConvertToOpenGL):
         empty_tex_array = "".join(
             [
                 r"\begin{array}{c}",
-                *n * [r"\quad \"],
+                *n * [r"\quad \\"],
                 r"\end{array}",
             ]
         )
