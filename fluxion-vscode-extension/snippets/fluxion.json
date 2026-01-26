@@ -1,0 +1,401 @@
+{
+    "Fluxion Basic Scene": {
+        "prefix": "fluxScene",
+        "body": [
+            "from fluxion import *",
+            "",
+            "class ${1:MyScene}(Scene):",
+            "    def construct(self):",
+            "        ${2:# Create your animation here}",
+            "        $0"
+        ],
+        "description": "Create a basic Fluxion Scene"
+    },
+    "Fluxion VoiceOver Scene": {
+        "prefix": "fluxVoiceScene",
+        "body": [
+            "from fluxion import *",
+            "",
+            "class ${1:MyVoiceScene}(VoiceOverScene):",
+            "    def construct(self):",
+            "        self.camera.background_color = \"${2:#1a1a1a}\"",
+            "        ",
+            "        ${3:# Add voiceover narration}",
+            "        self.speak(\"${4:Your narration here}\")",
+            "        $0"
+        ],
+        "description": "Create a VoiceOver Scene with speech synthesis"
+    },
+    "Fluxion 3D Scene": {
+        "prefix": "flux3DScene",
+        "body": [
+            "from fluxion import *",
+            "",
+            "class ${1:My3DScene}(ThreeDScene):",
+            "    def construct(self):",
+            "        self.set_camera_orientation(phi=${2:75} * DEGREES, theta=${3:-45} * DEGREES)",
+            "        ",
+            "        ${4:# Create 3D objects}",
+            "        $0"
+        ],
+        "description": "Create a 3D Scene with camera controls"
+    },
+    "Fluxion Moving Camera Scene": {
+        "prefix": "fluxMovingCameraScene",
+        "body": [
+            "from fluxion import *",
+            "",
+            "class ${1:MyMovingCameraScene}(MovingCameraScene):",
+            "    def construct(self):",
+            "        ${2:# Create objects}",
+            "        ",
+            "        # Move and zoom camera",
+            "        self.play(self.camera.frame.animate.move_to(${3:RIGHT * 2}))",
+            "        self.play(self.camera.frame.animate.scale(${4:0.5}))",
+            "        $0"
+        ],
+        "description": "Create a Scene with moving camera"
+    },
+    "Circle": {
+        "prefix": "fluxCircle",
+        "body": [
+            "${1:circle} = Circle(",
+            "    radius=${2:1},",
+            "    color=${3:BLUE},",
+            "    fill_opacity=${4:0.5}",
+            ")"
+        ],
+        "description": "Create a Circle"
+    },
+    "Square": {
+        "prefix": "fluxSquare",
+        "body": [
+            "${1:square} = Square(",
+            "    side_length=${2:2},",
+            "    color=${3:GREEN},",
+            "    fill_opacity=${4:0.7}",
+            ")"
+        ],
+        "description": "Create a Square"
+    },
+    "Rectangle": {
+        "prefix": "fluxRectangle",
+        "body": [
+            "${1:rect} = Rectangle(",
+            "    width=${2:3},",
+            "    height=${3:2},",
+            "    color=${4:RED},",
+            "    fill_opacity=${5:0.5}",
+            ")"
+        ],
+        "description": "Create a Rectangle"
+    },
+    "Text": {
+        "prefix": "fluxText",
+        "body": [
+            "${1:text} = Text(",
+            "    \"${2:Your text here}\",",
+            "    font_size=${3:48},",
+            "    color=${4:WHITE}",
+            ")"
+        ],
+        "description": "Create Text"
+    },
+    "MathTex": {
+        "prefix": "fluxMath",
+        "body": [
+            "${1:formula} = MathTex(",
+            "    r\"${2:\\\\frac{a}{b}}\",",
+            "    font_size=${3:72},",
+            "    color=${4:BLUE}",
+            ")"
+        ],
+        "description": "Create LaTeX math formula"
+    },
+    "Play Animation": {
+        "prefix": "fluxPlay",
+        "body": [
+            "self.play(",
+            "    ${1:Create(circle)},",
+            "    run_time=${2:1}",
+            ")"
+        ],
+        "description": "Play an animation"
+    },
+    "Create Animation": {
+        "prefix": "fluxCreate",
+        "body": [
+            "Create(${1:mobject})"
+        ],
+        "description": "Create/draw animation"
+    },
+    "Transform": {
+        "prefix": "fluxTransform",
+        "body": [
+            "Transform(${1:source}, ${2:target})"
+        ],
+        "description": "Transform one object into another"
+    },
+    "FadeIn": {
+        "prefix": "fluxFadeIn",
+        "body": [
+            "FadeIn(${1:mobject}${2:, shift=${3:DOWN}})"
+        ],
+        "description": "Fade in an object"
+    },
+    "FadeOut": {
+        "prefix": "fluxFadeOut",
+        "body": [
+            "FadeOut(${1:mobject}${2:, shift=${3:UP}})"
+        ],
+        "description": "Fade out an object"
+    },
+    "Write Animation": {
+        "prefix": "fluxWrite",
+        "body": [
+            "Write(${1:text_object})"
+        ],
+        "description": "Write/draw text animation"
+    },
+    "Rotate Animation": {
+        "prefix": "fluxRotate",
+        "body": [
+            "Rotate(${1:mobject}, angle=${2:PI})"
+        ],
+        "description": "Rotate an object"
+    },
+    "Move Animation": {
+        "prefix": "fluxMove",
+        "body": [
+            "${1:mobject}.animate.move_to(${2:RIGHT * 2})"
+        ],
+        "description": "Move object to position"
+    },
+    "Scale Animation": {
+        "prefix": "fluxScale",
+        "body": [
+            "${1:mobject}.animate.scale(${2:2})"
+        ],
+        "description": "Scale an object"
+    },
+    "Wait": {
+        "prefix": "fluxWait",
+        "body": [
+            "self.wait(${1:1})"
+        ],
+        "description": "Wait/pause for duration"
+    },
+    "Speak (VoiceOver)": {
+        "prefix": "fluxSpeak",
+        "body": [
+            "self.speak(\"${1:Your narration text here}\")"
+        ],
+        "description": "Add voiceover speech (requires VoiceOverScene)"
+    },
+    "VGroup": {
+        "prefix": "fluxVGroup",
+        "body": [
+            "${1:group} = VGroup(${2:obj1, obj2})",
+            "${1:group}.arrange(${3:DOWN}${4:, buff=0.5})"
+        ],
+        "description": "Group multiple objects together"
+    },
+    "Number Line": {
+        "prefix": "fluxNumberLine",
+        "body": [
+            "${1:line} = NumberLine(",
+            "    x_range=[${2:-5}, ${3:5}, ${4:1}],",
+            "    length=${5:10},",
+            "    include_numbers=${6:True}",
+            ")"
+        ],
+        "description": "Create a number line"
+    },
+    "Number Plane": {
+        "prefix": "fluxNumberPlane",
+        "body": [
+            "${1:plane} = NumberPlane(",
+            "    x_range=[${2:-7}, ${3:7}, ${4:1}],",
+            "    y_range=[${5:-4}, ${6:4}, ${7:1}],",
+            "    background_line_style={",
+            "        \"stroke_opacity\": ${8:0.4}",
+            "    }",
+            ")"
+        ],
+        "description": "Create a coordinate plane"
+    },
+    "Arrow": {
+        "prefix": "fluxArrow",
+        "body": [
+            "${1:arrow} = Arrow(",
+            "    start=${2:LEFT},",
+            "    end=${3:RIGHT},",
+            "    color=${4:YELLOW}",
+            ")"
+        ],
+        "description": "Create an arrow"
+    },
+    "Dot": {
+        "prefix": "fluxDot",
+        "body": [
+            "${1:dot} = Dot(",
+            "    point=${2:ORIGIN},",
+            "    color=${3:RED},",
+            "    radius=${4:0.1}",
+            ")"
+        ],
+        "description": "Create a dot"
+    },
+    "Line": {
+        "prefix": "fluxLine",
+        "body": [
+            "${1:line} = Line(",
+            "    start=${2:LEFT},",
+            "    end=${3:RIGHT},",
+            "    color=${4:WHITE}",
+            ")"
+        ],
+        "description": "Create a line"
+    },
+    "UpdaterFunction": {
+        "prefix": "fluxUpdater",
+        "body": [
+            "${1:mobject}.add_updater(",
+            "    lambda ${2:m}: ${2:m}.${3:move_to}(${4:value})",
+            ")"
+        ],
+        "description": "Add updater function to mobject"
+    },
+    "AnimationGroup": {
+        "prefix": "fluxAnimGroup",
+        "body": [
+            "AnimationGroup(",
+            "    ${1:anim1},",
+            "    ${2:anim2},",
+            "    lag_ratio=${3:0.1}",
+            ")"
+        ],
+        "description": "Group animations with lag ratio"
+    },
+    "LaggedStart": {
+        "prefix": "fluxLaggedStart",
+        "body": [
+            "LaggedStart(",
+            "    *[${1:Create(obj)} for obj in ${2:objects}],",
+            "    lag_ratio=${3:0.1}",
+            ")"
+        ],
+        "description": "Start animations with lag"
+    },
+    "Succession": {
+        "prefix": "fluxSuccession",
+        "body": [
+            "Succession(",
+            "    ${1:anim1},",
+            "    ${2:anim2}",
+            ")"
+        ],
+        "description": "Play animations in succession"
+    },
+    "ValueTracker": {
+        "prefix": "fluxTracker",
+        "body": [
+            "${1:tracker} = ValueTracker(${2:0})",
+            "${3:# Use tracker.get_value() in updaters}"
+        ],
+        "description": "Create a value tracker for animations"
+    },
+    "DecimalNumber": {
+        "prefix": "fluxDecimal",
+        "body": [
+            "${1:number} = DecimalNumber(",
+            "    ${2:0},",
+            "    num_decimal_places=${3:2},",
+            "    include_sign=${4:False}",
+            ")"
+        ],
+        "description": "Create an animated decimal number"
+    },
+    "Indicate": {
+        "prefix": "fluxIndicate",
+        "body": [
+            "Indicate(${1:mobject}, scale_factor=${2:1.2}, color=${3:YELLOW})"
+        ],
+        "description": "Indicate/highlight an object"
+    },
+    "Circumscribe": {
+        "prefix": "fluxCircumscribe",
+        "body": [
+            "Circumscribe(${1:mobject}, color=${2:YELLOW}, run_time=${3:1})"
+        ],
+        "description": "Draw a circle around an object"
+    },
+    "Flash": {
+        "prefix": "fluxFlash",
+        "body": [
+            "Flash(${1:point}, color=${2:YELLOW}, flash_radius=${3:0.5})"
+        ],
+        "description": "Create a flash effect"
+    },
+    "Wiggle": {
+        "prefix": "fluxWiggle",
+        "body": [
+            "Wiggle(${1:mobject}, scale_value=${2:1.1}, rotation_angle=${3:0.01 * TAU})"
+        ],
+        "description": "Make object wiggle"
+    },
+    "Color Constants": {
+        "prefix": "fluxColors",
+        "body": [
+            "# Common colors: RED, BLUE, GREEN, YELLOW, PURPLE, ORANGE, PINK",
+            "# WHITE, BLACK, GRAY, LIGHT_GRAY, DARK_GRAY",
+            "# Or use hex: \"#FF5733\"",
+            "${1:color} = ${2:BLUE}"
+        ],
+        "description": "Fluxion color constants reference"
+    },
+    "Position Constants": {
+        "prefix": "fluxPositions",
+        "body": [
+            "# Positions: UP, DOWN, LEFT, RIGHT, ORIGIN",
+            "# Corners: UL, UR, DL, DR (Upper/Down Left/Right)",
+            "${1:position} = ${2:UP + RIGHT}"
+        ],
+        "description": "Fluxion position constants reference"
+    },
+    "Camera Background": {
+        "prefix": "fluxBackground",
+        "body": [
+            "self.camera.background_color = \"${1:#1a1a1a}\""
+        ],
+        "description": "Set camera background color"
+    },
+    "Complete Animation Template": {
+        "prefix": "fluxTemplate",
+        "body": [
+            "from fluxion import *",
+            "",
+            "class ${1:MyAnimation}(Scene):",
+            "    def construct(self):",
+            "        # Set background",
+            "        self.camera.background_color = \"${2:#1a1a1a}\"",
+            "        ",
+            "        # Create title",
+            "        title = Text(\"${3:My Animation}\", font_size=${4:56}, color=${5:BLUE})",
+            "        self.play(Write(title))",
+            "        self.play(title.animate.to_edge(UP))",
+            "        ",
+            "        # Create shapes",
+            "        ${6:circle} = Circle(radius=${7:1.5}, color=${8:YELLOW}, fill_opacity=${9:0.7})",
+            "        ",
+            "        # Animate",
+            "        self.play(Create(${6:circle}))",
+            "        self.wait(${10:1})",
+            "        ",
+            "        # Clean up",
+            "        self.play(FadeOut(title), FadeOut(${6:circle}))",
+            "        $0"
+        ],
+        "description": "Complete animation template with common patterns"
+    }
+}

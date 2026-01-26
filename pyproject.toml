@@ -1,6 +1,6 @@
 [project]
 name = "fluxion-engine"
-version = "0.1.0"
+version = "0.1.1"
 description = "A powerful Python framework for creating mathematical animations programmatically."
 authors = [
   {name = "The Fluxion Community Developers", email = "contact@fluxion-engine.com"},

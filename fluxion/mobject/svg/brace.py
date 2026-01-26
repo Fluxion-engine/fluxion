@@ -152,7 +152,7 @@ class Brace(VMobjectFromSVGPath):
             mob.shift(self.get_direction() * shift_distance)
         return self
 
-    def get_text(self, *text: str, **kwargs: Any) -> Tex:
+    def get_text(self, *text: str, **kwargs: Any) -> Text:
         """Places the text at the brace tip.
 
         Parameters
@@ -165,9 +165,9 @@ class Brace(VMobjectFromSVGPath):
 
         Returns
         -------
-        :class:`~.Tex`
+        :class:`~.Text`
         """
-        text_mob = Tex(*text)
+        text_mob = Text(*text)
         self.put_at_tip(text_mob, **kwargs)
         return text_mob
 
@@ -233,7 +233,7 @@ class BraceLabel(VMobject, metaclass=ConvertToOpenGL):
         obj: Mobject,
         text: str,
         brace_direction: Vector3DLike = DOWN,
-        label_constructor: type[SingleStringMathTex | Text] = MathTex,
+        label_constructor: type[SingleStringMathTex | Text] = Text,
         font_size: float = DEFAULT_FONT_SIZE,
         buff: float = 0.2,
         brace_config: dict[str, Any] | None = None,

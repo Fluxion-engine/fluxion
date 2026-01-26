@@ -89,6 +89,7 @@ import textwrap
 from pathlib import Path
 from timeit import timeit
 from typing import TYPE_CHECKING, Any, TypedDict
+import traceback
 
 import jinja2
 from docutils import nodes
@@ -238,7 +239,7 @@ class ManimDirective(Directive):
         if "quality" in self.options:
             quality = f"{self.options['quality']}_quality"
         else:
-            quality = "example_quality"
+            quality = "medium_quality"
         frame_rate = QUALITIES[quality]["frame_rate"]
         pixel_height = QUALITIES[quality]["pixel_height"]
         pixel_width = QUALITIES[quality]["pixel_width"]
@@ -308,6 +309,7 @@ class ManimDirective(Directive):
                 video_dir = config.get_dir("video_dir")
                 images_dir = config.get_dir("images_dir")
         except Exception as e:
+            traceback.print_exc()
             raise RuntimeError(f"Error while rendering example {clsname}") from e
 
         _write_rendering_stats(
@@ -447,7 +449,9 @@ TEMPLATE = r"""
         class="fluxion-video"
         controls
         loop
-        {{ '' if no_autoplay else 'autoplay' }}
+        autoplay
+        muted
+        playsinline
         src="./{{ output_file }}.mp4">
     </video>
 

@@ -1,0 +1,178 @@
+{
+  "name": "fluxion-vscode",
+  "displayName": "Fluxion Engine",
+  "description": "Official VS Code extension for Fluxion Engine - Code snippets, project scaffolding, IntelliSense, and live preview for mathematical animation programming",
+  "version": "0.1.0",
+  "publisher": "fluxion-community",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "fluxion",
+    "animation",
+    "manim",
+    "python",
+    "mathematics",
+    "visualization"
+  ],
+  "activationEvents": [
+    "onLanguage:python",
+    "onCommand:fluxion.createProject",
+    "onCommand:fluxion.runScene",
+    "onCommand:fluxion.previewScene"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "fluxion.createProject",
+        "title": "Fluxion: Create New Project",
+        "category": "Fluxion"
+      },
+      {
+        "command": "fluxion.runScene",
+        "title": "Fluxion: Run Current Scene",
+        "category": "Fluxion",
+        "icon": "$(play)"
+      },
+      {
+        "command": "fluxion.previewScene",
+        "title": "Fluxion: Preview Last Render",
+        "category": "Fluxion",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "fluxion.selectQuality",
+        "title": "Fluxion: Select Quality Preset",
+        "category": "Fluxion"
+      },
+      {
+        "command": "fluxion.openDocs",
+        "title": "Fluxion: Open Documentation",
+        "category": "Fluxion"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "fluxion.runScene",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r",
+        "when": "editorLangId == python"
+      },
+      {
+        "command": "fluxion.previewScene",
+        "key": "ctrl+shift+p",
+        "mac": "cmd+shift+p",
+        "when": "editorLangId == python"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "resourceLangId == python",
+          "command": "fluxion.runScene",
+          "group": "fluxion@1"
+        }
+      ],
+      "editor/title": [
+        {
+          "when": "resourceLangId == python",
+          "command": "fluxion.runScene",
+          "group": "navigation"
+        }
+      ]
+    },
+    "snippets": [
+      {
+        "language": "python",
+        "path": "./snippets/fluxion.json"
+      }
+    ],
+    "configuration": {
+      "title": "Fluxion Engine",
+      "properties": {
+        "fluxion.executablePath": {
+          "type": "string",
+          "default": "fluxion",
+          "description": "Path to the Fluxion executable. Leave as 'fluxion' if it's in your PATH."
+        },
+        "fluxion.defaultQuality": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "production"
+          ],
+          "enumDescriptions": [
+            "Low quality (-ql) - Fast rendering for quick iterations",
+            "Medium quality (-qm) - Balanced quality and speed",
+            "High quality (-qh) - High quality rendering",
+            "Production quality (-qp) - Maximum quality for final output"
+          ],
+          "default": "low",
+          "description": "Default quality preset for rendering scenes"
+        },
+        "fluxion.autoPreview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically open preview panel after rendering"
+        },
+        "fluxion.previewInEditor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show preview in VS Code editor instead of external player"
+        },
+        "fluxion.additionalFlags": {
+          "type": "string",
+          "default": "",
+          "description": "Additional CLI flags to pass to Fluxion (e.g., '--fps 60 --format gif')"
+        },
+        "fluxion.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Path to Python interpreter. Used for scene detection."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.30",
+    "@types/vscode": "^1.108.1",
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
+    "eslint": "^8.57.1",
+    "ts-loader": "^9.5.4",
+    "typescript": "^5.9.3",
+    "webpack": "^5.104.1",
+    "webpack-cli": "^5.1.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Fluxion-engine/fluxion.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Fluxion-engine/fluxion/issues"
+  },
+  "homepage": "https://www.fluxion-engine.com",
+  "license": "MIT",
+  "author": "",
+  "type": "commonjs"
+}
