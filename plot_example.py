@@ -1,0 +1,42 @@
+from fluxion import *
+import numpy as np
+
+class PlotExample(Scene):
+    def construct(self):
+        plot_axes = Axes(
+            x_range=[0, 1, 0.05],
+            y_range=[0, 1, 0.05],
+            x_length=9,
+            y_length=5.5,
+            axis_config={
+                "numbers_to_include": np.arange(0, 1 + 0.1, 0.1),
+                "font_size": 24,
+            },
+            tips=False,
+        )
+
+        y_label = plot_axes.get_y_axis_label("y", edge=LEFT, direction=LEFT, buff=0.4)
+        x_label = plot_axes.get_x_axis_label("x")
+        plot_labels = VGroup(x_label, y_label)
+
+        plots = VGroup()
+        for n in np.arange(1, 20 + 0.5, 0.5):
+            plots += plot_axes.plot(lambda x: x**n, color=WHITE)
+            plots += plot_axes.plot(
+                lambda x: x**(1 / n), color=WHITE, use_smoothing=False
+            )
+
+        extras = VGroup()
+        extras += plot_axes.get_horizontal_line(plot_axes.c2p(1, 1, 0), color=BLUE)
+        extras += plot_axes.get_vertical_line(plot_axes.c2p(1, 1, 0), color=BLUE)
+        extras += Dot(point=plot_axes.c2p(1, 1, 0), color=YELLOW)
+        # Replaced Title with Text to avoid LaTeX dependency
+        title = Text(
+            "Graphs of y = x^(1/n) and y = x^n (n=1, 1.5, 2, ... 20)",
+            font_size=32,
+        )
+        title.to_edge(UP)
+        
+        self.play(Write(title))
+        self.play(Create(plot_axes), Create(plot_labels), Create(extras))
+        self.play(AnimationGroup(*[Create(plot) for plot in plots], lag_ratio=0.05))

@@ -2,6 +2,26 @@
 
 All notable changes to the Fluxion VS Code extension will be documented in this file.
 
+## [0.1.1] - 2026-01-27
+
+### Added
+- **Fluxion Sidebar Panel**: Custom activity bar icon and sidebar explorer
+  - Quick access to "Create New Project" command
+  - Automatic discovery of Fluxion projects in workspace
+  - Direct file navigation for scene files
+  - Refresh button to update project list
+- **Monochrome Icon**: Proper theme-aware icon for activity bar
+
+### Changed
+- Updated documentation URL to https://fluxionengine.app/
+- Improved video preview panel with external player support
+- Fixed audio playback issues in preview panel
+
+### Fixed
+- Path normalization for cross-platform compatibility
+- Video file access in webview panels
+- Activity bar icon display issues
+
 ## [0.1.0] - 2026-01-27
 
 ### Added

@@ -3,6 +3,15 @@ import { FluxionRunner } from './utils/fluxionRunner';
 import { PreviewPanel } from './features/previewPanel';
 import { registerCreateProjectCommand } from './commands/createProject';
 import { registerRunSceneCommand } from './commands/runScene';
+import { FluxionSidebarProvider } from './features/sidebarProvider';
+import { VisualEditorPanel } from './features/VisualEditorPanel';
+
+function registerOpenVisualEditorCommand(context: vscode.ExtensionContext, runner: FluxionRunner): vscode.Disposable {
+    return vscode.commands.registerCommand('fluxion.openVisualEditor', () => {
+        VisualEditorPanel.createOrShow(context.extensionUri, runner);
+    });
+}
+
 
 let outputChannel: vscode.OutputChannel;
 
@@ -16,14 +25,32 @@ export function activate(context: vscode.ExtensionContext) {
     // Initialize Fluxion runner
     const runner = new FluxionRunner(outputChannel);
 
+    // Register sidebar provider
+    const workspaceRoot = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
+    const sidebarProvider = new FluxionSidebarProvider(workspaceRoot);
+    vscode.window.registerTreeDataProvider('fluxionSidebar', sidebarProvider);
+
+    // Register refresh command
+    context.subscriptions.push(
+        vscode.commands.registerCommand('fluxion.refreshSidebar', () => {
+            sidebarProvider.refresh();
+        })
+    );
+
     // Register commands
     context.subscriptions.push(
         registerCreateProjectCommand(context),
         registerRunSceneCommand(context, runner, outputChannel),
         registerPreviewSceneCommand(context),
         registerSelectQualityCommand(),
-        registerOpenDocsCommand()
+        registerOpenDocsCommand(),
+        registerOpenVisualEditorCommand(context, runner)
     );
+
+    // Refresh sidebar when workspace changes
+    vscode.workspace.onDidChangeWorkspaceFolders(() => {
+        sidebarProvider.refresh();
+    });
 
     // Check if Fluxion is installed and show welcome message
     runner.checkFluxionInstalled().then((isInstalled) => {
@@ -94,7 +121,7 @@ function registerSelectQualityCommand(): vscode.Disposable {
 
 function registerOpenDocsCommand(): vscode.Disposable {
     return vscode.commands.registerCommand('fluxion.openDocs', () => {
-        vscode.env.openExternal(vscode.Uri.parse('https://docs.fluxion-engine.com/'));
+        vscode.env.openExternal(vscode.Uri.parse('https://fluxionengine.app/'));
     });
 }
 

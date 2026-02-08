@@ -1,0 +1,193 @@
+:root {
+    --vscode-bg: var(--vscode-editor-background, #1e1e1e);
+    --vscode-fg: var(--vscode-editor-foreground, #ccccc7);
+    --panel-bg: var(--vscode-sideBar-background, #252526);
+    --border-color: var(--vscode-panel-border, #80808059);
+    --primary-btn: var(--vscode-button-background, #0e639c);
+    --primary-btn-hover: var(--vscode-button-hoverBackground, #1177bb);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--vscode-bg);
+    color: var(--vscode-fg);
+    font-family: var(--vscode-font-family, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.toolbar {
+    height: 40px;
+    background-color: var(--panel-bg);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+}
+
+.title {
+    font-weight: 600;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+button {
+    background-color: var(--primary-btn);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+button:hover {
+    background-color: var(--primary-btn-hover);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+}
+
+.main-layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--panel-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.center-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.canvas-container {
+    flex: 2;
+    background-color: #1a1a1a; /* Darker than editor for contrast */
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.canvas-stage {
+    width: 800px;
+    height: 450px; /* 16:9 aspect ratio */
+    background-color: #000;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.timeline-container {
+    height: 200px;
+    background-color: var(--panel-bg);
+    border-top: 1px solid var(--border-color);
+    overflow-x: auto;
+    padding: 10px;
+}
+
+.properties-panel {
+    width: 250px;
+    background-color: var(--panel-bg);
+    border-left: 1px solid var(--border-color);
+    padding: 10px;
+}
+
+/* Sidebar Tabs */
+.tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tab {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    background-color: transparent;
+}
+
+.tab.active {
+    border-bottom: 2px solid var(--primary-btn);
+    background-color: rgba(255,255,255,0.05);
+}
+
+.tab-content {
+    padding: 10px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.shape-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.shape-item {
+    background-color: rgba(255,255,255,0.05);
+    padding: 10px;
+    text-align: center;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.shape-item:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: var(--vscode-descriptionForeground, #999);
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 6px;
+    background-color: var(--vscode-input-background, #3c3c3c);
+    color: var(--vscode-input-foreground, #ccc);
+    border: 1px solid var(--vscode-input-border, #3c3c3c);
+    border-radius: 2px;
+    box-sizing: border-box;
+}
+
+.object-layer {
+    position: absolute;
+    border: 1px solid transparent;
+    cursor: move;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.object-layer.selected {
+    border: 1px solid var(--primary-btn);
+}
